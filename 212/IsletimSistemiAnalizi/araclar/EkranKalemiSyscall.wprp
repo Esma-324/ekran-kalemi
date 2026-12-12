@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C12 Ekran Kalemi - çekirdek ETW izleme profili (Windows Performance Recorder).
+  Kısa ve sınırlı tamponlu izleme: 64 x 1 MB tampon, dosya modu.
+  EkranKalemiSyscall       : süreç/iş parçacığı, modül yükleme, system call giriş/çıkış, context switch
+  EkranKalemiSyscallStacks : süreç/iş parçacığı, modül yükleme, system call girişi + her girişte yığın (stack)
+-->
+<WindowsPerformanceRecorder Version="1.0" Author="C12 Ekran Kalemi" Comments="BMU1301 İşletim Sistemleri analizi">
+  <Profiles>
+    <SystemCollector Id="SC_EkranKalemi" Name="NT Kernel Logger">
+      <BufferSize Value="1024" />
+      <Buffers Value="64" />
+    </SystemCollector>
+
+    <SystemProvider Id="SP_Syscall">
+      <Keywords>
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="Loader" />
+        <Keyword Value="SystemCall" />
+        <Keyword Value="CSwitch" />
+      </Keywords>
+    </SystemProvider>
+
+    <SystemProvider Id="SP_SyscallStacks">
+      <Keywords>
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="Loader" />
+        <Keyword Value="SystemCall" />
+      </Keywords>
+      <Stacks>
+        <Stack Value="SystemCallEnter" />
+      </Stacks>
+    </SystemProvider>
+
+    <Profile Id="EkranKalemiSyscall.Verbose.File" Name="EkranKalemiSyscall"
+             Description="Ekran Kalemi system call + context switch" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="SC_EkranKalemi">
+          <SystemProviderId Value="SP_Syscall" />
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+
+    <Profile Id="EkranKalemiSyscallStacks.Verbose.File" Name="EkranKalemiSyscallStacks"
+             Description="Ekran Kalemi system call + yığın" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="SC_EkranKalemi">
+          <SystemProviderId Value="SP_SyscallStacks" />
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

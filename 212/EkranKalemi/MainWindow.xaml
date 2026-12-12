@@ -1,0 +1,36 @@
+﻿<Window x:Class="EkranKalemi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ekran Kalemi"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#01000000"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        FontFamily="Segoe UI">
+    <Grid>
+        <!-- Alfa 1 piksel, WS_EX_TRANSPARENT kapalı olsa da tıklamayı alta geçirir. -->
+        <Canvas x:Name="DrawCanvas"
+                Background="#01000000"
+                MouseLeftButtonDown="DrawCanvas_MouseLeftButtonDown"
+                MouseMove="DrawCanvas_MouseMove"
+                MouseLeftButtonUp="DrawCanvas_MouseLeftButtonUp"
+                MouseLeave="DrawCanvas_MouseLeave"
+                LostMouseCapture="DrawCanvas_LostMouseCapture" />
+
+        <Canvas x:Name="InkLayer" IsHitTestVisible="False" />
+        <Grid x:Name="LaserLayer" IsHitTestVisible="False" />
+
+        <Canvas IsHitTestVisible="False">
+            <Polyline x:Name="PreviewLine" />
+            <Path x:Name="PreviewPath" />
+            <Grid x:Name="EraserCursor" Visibility="Collapsed">
+                <Ellipse Fill="#22000000" Stroke="#CC000000" StrokeThickness="1" />
+                <Ellipse Margin="1" Stroke="#EEFFFFFF" StrokeThickness="1.2" />
+            </Grid>
+        </Canvas>
+    </Grid>
+</Window>

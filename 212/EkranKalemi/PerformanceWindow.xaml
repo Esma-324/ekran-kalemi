@@ -1,0 +1,224 @@
+<Window x:Class="EkranKalemi.PerformanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ekran Kalemi Performans"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#99FFFFFF" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Margin" Value="0,1,6,1" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="Margin" Value="0,1,10,1" />
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FF9CC2FF" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,6,0,2" />
+        </Style>
+        <Style x:Key="PanelButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFEDEDED" />
+            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" CornerRadius="6" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#40FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="4" Padding="10,6,10,8" CornerRadius="12" Width="268"
+            Background="#F2202124" BorderBrush="#40FFFFFF" BorderThickness="1">
+        <StackPanel>
+            <Grid Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseLeftButtonDown"
+                  ToolTip="Sürükleyerek taşıyın">
+                <TextBlock Text="Performans" Foreground="White" FontWeight="SemiBold" FontSize="12"
+                           VerticalAlignment="Center" />
+                <Button Style="{StaticResource PanelButton}" HorizontalAlignment="Right" Margin="0"
+                        Padding="6,1" Background="Transparent" ToolTip="Paneli kapat" Click="CloseButton_Click">
+                    <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Text="&#xE8BB;" />
+                </Button>
+            </Grid>
+
+            <TextBlock Style="{StaticResource Heading}" Text="Kalem aktivasyonu (Ctrl+Alt+P)" />
+            <Grid x:Name="ActivationGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Label}" Text="Son" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="1" x:Name="ALast" />
+                <TextBlock Style="{StaticResource Label}" Grid.Column="2" Text="Ortalama" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="3" x:Name="AMean" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Text="Min" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="1" x:Name="AMin" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Grid.Column="2" Text="Maks" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="3" x:Name="AMax" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Text="P95" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="1" x:Name="AP95" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Grid.Column="2" Text="Örnek" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="3" x:Name="ACount" />
+            </Grid>
+            <TextBlock x:Name="ActivationEmpty" Text="Veri yok — Ctrl+Alt+P ile çizim modunu açın."
+                       Foreground="#FFFFB74D" FontSize="11" TextWrapping="Wrap" />
+
+            <TextBlock Style="{StaticResource Heading}" Text="Girdi–render (WM_POINTER kalem/dokunma)" />
+            <Grid x:Name="InputGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Label}" Text="Son" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="1" x:Name="ILast" />
+                <TextBlock Style="{StaticResource Label}" Grid.Column="2" Text="Ortalama" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="3" x:Name="IMean" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Text="Min" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="1" x:Name="IMin" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Grid.Column="2" Text="Maks" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="3" x:Name="IMax" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Text="P95" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="1" x:Name="IP95" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Grid.Column="2" Text="Örnek" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="3" x:Name="ICount" />
+            </Grid>
+            <TextBlock Style="{StaticResource Heading}" Text="Son 10 saniye"
+                       ToolTip="Her 50 ms aralığındaki en yüksek girdi–render gecikmesi" />
+            <Grid Margin="0,2,0,0" AutomationProperties.Name="Canlı girdi–render gecikmesi grafiği">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="40" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="InputChartScale" Style="{StaticResource Label}" VerticalAlignment="Top" />
+                <TextBlock Style="{StaticResource Label}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Text="0" />
+                <Border Grid.Column="1" Background="#2412161D" BorderBrush="#40FFFFFF" BorderThickness="1"
+                        CornerRadius="3">
+                    <Grid>
+                        <Border Height="1" Background="#24FFFFFF" VerticalAlignment="Center" />
+                        <Viewbox Stretch="Fill" IsHitTestVisible="False">
+                            <Canvas x:Name="InputChartPlot" Width="200" Height="60">
+                                <Path x:Name="InputChartLine" Stroke="#FF9CC2FF" StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                        <TextBlock x:Name="InputChartEmpty" Text="Son 10 saniyede ölçüm yok. Kalem veya dokunmayla çizin."
+                                   Margin="7,0" Foreground="#CCFFFFFF" FontSize="10" TextWrapping="Wrap"
+                                   TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Label}" Text="−10 sn" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Label}" Text="Şimdi"
+                           HorizontalAlignment="Right" Margin="0,1,0,1" />
+            </Grid>
+
+            <TextBlock Margin="0,6,0,0" Foreground="#80FFFFFF" FontSize="10" TextWrapping="Wrap"
+                       Text="Süreler Windows mesajı uygulamaya ulaştığında başlar. Fiziksel tuş/kalem temasından ekrandaki piksele kadar geçen uçtan uca süre değildir." />
+            <TextBlock x:Name="ClockText" Margin="0,3,0,0" Foreground="#80FFFFFF" FontSize="10" TextWrapping="Wrap" />
+
+            <TextBlock Style="{StaticResource Heading}" Text="Sistem kaynakları" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Label}" Text="CPU"
+                           ToolTip="İşlemin kullanabildiği mantıksal işlemcilerin toplam kapasitesine göre" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="1" x:Name="CpuText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Column="2" Text="PID" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="3" x:Name="ProcessIdText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Text="Bellek"
+                           ToolTip="İşlemin fiziksel bellekteki çalışma kümesi (working set)" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="1" x:Name="MemoryText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Grid.Column="2" Text="İş parçacığı" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="3" x:Name="ThreadCountText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Text="GDI" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="1" x:Name="GdiCountText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="2" Grid.Column="2" Text="USER" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="2" Grid.Column="3" x:Name="UserCountText" />
+            </Grid>
+
+            <TextBlock Style="{StaticResource Heading}" Text="Çizim penceresi" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Label}" Text="Katmanlı" ToolTip="WS_EX_LAYERED" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="1" x:Name="LayeredText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Column="2" Text="Üstte" ToolTip="WS_EX_TOPMOST" />
+                <TextBlock Style="{StaticResource Value}" Grid.Column="3" x:Name="TopmostText" />
+                <TextBlock Style="{StaticResource Label}" Grid.Row="1" Grid.ColumnSpan="2"
+                           Text="Tıklama geçirgenliği" ToolTip="WS_EX_TRANSPARENT" />
+                <TextBlock Style="{StaticResource Value}" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2"
+                           x:Name="ClickThroughText" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                <Button Style="{StaticResource PanelButton}" Content="CSV'ye aktar" Click="ExportButton_Click"
+                        ToolTip="Belgeler\EkranKalemi klasörüne kaydeder" />
+                <Button x:Name="OpenFolderButton" Style="{StaticResource PanelButton}" Content="Klasörü aç"
+                        IsEnabled="False" Click="OpenFolderButton_Click"
+                        ToolTip="İmleç moduna geçer ve dosyayı Gezgin'de gösterir" />
+                <Button Style="{StaticResource PanelButton}" Content="Sıfırla" Click="ResetButton_Click" />
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Margin="0,4,0,0" Foreground="#CCFFFFFF" FontSize="10"
+                       TextWrapping="Wrap" Visibility="Collapsed" />
+        </StackPanel>
+    </Border>
+</Window>

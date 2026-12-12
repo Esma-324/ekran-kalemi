@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationTitle>Ekran Kalemi</ApplicationTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Kalem/dokunma girdisini WM_POINTER ile kendimiz okuyoruz. WPF'in kendi stylus yığını (WISP)
+      açıkken kalem mesajları pencereye ulaşmıyor, yalnızca "fare" olarak geliyor ve basınç kayboluyor.
+      Bu anahtar WPF'in stylus/dokunma işlemesini kapatır; fare ve araç çubuğu düğmeleri
+      (Windows'un ürettiği fare mesajlarıyla) çalışmaya devam eder.
+    -->
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.DisableStylusAndTouchSupport" Value="true" />
+  </ItemGroup>
+
+</Project>

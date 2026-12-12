@@ -1,0 +1,575 @@
+﻿<Window x:Class="EkranKalemi.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ekran Kalemi Araç Çubuğu"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+        <SolidColorBrush x:Key="PanelBrush" Color="#F2202124" />
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#40FFFFFF" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#FF2F6FD6" />
+
+        <Geometry x:Key="CursorIcon">M5,2 L5,17 L8.6,13.6 L11.2,19 L13.4,18 L10.9,12.8 L15.8,12.8 Z</Geometry>
+        <Geometry x:Key="RectangleIcon">M3,5 L17,5 L17,15 L3,15 Z</Geometry>
+        <Geometry x:Key="EllipseIcon">M2,10 A8,6.5 0 1 1 18,10 A8,6.5 0 1 1 2,10 Z</Geometry>
+        <Geometry x:Key="LineIcon">M3,17 L17,3</Geometry>
+        <Geometry x:Key="ArrowIcon">M3,17 L17,3 M9,3 L17,3 L17,11</Geometry>
+        <Geometry x:Key="TriangleIcon">M10,3 L18,17 L2,17 Z</Geometry>
+        <Geometry x:Key="DoubleArrowIcon">M2,10 H18 M7,5 L2,10 L7,15 M13,5 L18,10 L13,15</Geometry>
+
+        <Style x:Key="ToolButton" TargetType="ToggleButton">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="Foreground" Value="#FFEDEDED" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Chrome"
+                                CornerRadius="7"
+                                Background="{TemplateBinding Background}"
+                                BorderThickness="1"
+                                BorderBrush="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#26FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FF9CC2FF" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ShapeButton" TargetType="ToggleButton" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Height" Value="28" />
+        </Style>
+
+        <Style x:Key="PenStyleButton" TargetType="ToggleButton" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="29" />
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Margin" Value="1" />
+            <Setter Property="Foreground" Value="#FFEDEDED" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Tag" Value="#26FFFFFF" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" CornerRadius="7" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background"
+                                        Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ColorButton" TargetType="ToggleButton">
+            <Setter Property="Width" Value="19" />
+            <Setter Property="Height" Value="19" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+                            <Ellipse x:Name="Ring" Stroke="White" StrokeThickness="1.8" Visibility="Hidden" />
+                            <Ellipse Margin="3" Fill="{TemplateBinding Background}" Stroke="#80FFFFFF" StrokeThickness="1" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.85" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground"
+                    Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" />
+        </Style>
+
+        <Style x:Key="IconPath" TargetType="Path">
+            <Setter Property="Width" Value="17" />
+            <Setter Property="Height" Value="17" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="StrokeThickness" Value="1.6" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+            <Setter Property="Stroke"
+                    Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" />
+        </Style>
+
+        <Style x:Key="Divider" TargetType="Border">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Margin" Value="3,4" />
+            <Setter Property="Background" Value="#33FFFFFF" />
+        </Style>
+
+        <Style x:Key="SliderThumb" TargetType="Thumb">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Ellipse Width="14" Height="14" Fill="White"
+                                 Stroke="{StaticResource AccentBrush}" StrokeThickness="2" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SliderRepeat" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border Background="Transparent" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ThicknessSlider" TargetType="Slider">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="22" Background="Transparent">
+                            <Border Height="4" CornerRadius="2" Background="#40FFFFFF"
+                                    VerticalAlignment="Center" Margin="3,0" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderRepeat}" Command="Slider.DecreaseLarge" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource SliderThumb}" />
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderRepeat}" Command="Slider.IncreaseLarge" />
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Küçültülmüş hâl: yalnızca küçük bir kalem simgesi. Pencerenin kendisi de bu kadar küçüktür,
+             yani çevresindeki alanlar alttaki uygulamayı engellemez. -->
+        <Border x:Name="MiniPanel"
+                Visibility="Collapsed"
+                Width="42" Height="42"
+                Margin="4"
+                CornerRadius="21"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="1"
+                Cursor="Hand"
+                ToolTip="Araç çubuğunu aç (sürükleyerek taşıyabilirsiniz)"
+                MouseLeftButtonDown="MiniPanel_MouseLeftButtonDown">
+            <Grid>
+                <TextBlock x:Name="MiniGlyph"
+                           FontFamily="{StaticResource IconFont}"
+                           FontSize="18"
+                           Foreground="White"
+                           Text="&#xE70F;"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Genişletilmiş hâl -->
+        <Border x:Name="FullPanel"
+                Margin="4"
+                Padding="5"
+                CornerRadius="12"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="1">
+            <StackPanel MinWidth="60">
+                <Grid Height="22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ToggleButton x:Name="ActionsButton" Style="{StaticResource ToolButton}"
+                                  Width="20" Height="20" Margin="0"
+                                  AutomationProperties.Name="Diğer işlemler"
+                                  ToolTip="Diğer işlemler"
+                                  Click="ActionsButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" FontSize="13" Text="&#xE712;" />
+                    </ToggleButton>
+                    <Border x:Name="Grip" Grid.Column="1"
+                            Background="Transparent"
+                            Cursor="SizeAll"
+                            ToolTip="Sürükleyerek taşıyın"
+                            MouseLeftButtonDown="Grip_MouseLeftButtonDown">
+                        <Border Width="18" Height="4" CornerRadius="2" Background="#66FFFFFF" />
+                    </Border>
+                    <Button x:Name="CollapseButton" Grid.Column="2"
+                            Style="{StaticResource ActionButton}"
+                            Width="20" Height="20" Margin="0"
+                            ToolTip="Küçült (yalnızca kalem simgesi kalır)"
+                            Click="CollapseButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" FontSize="11" Text="&#xE921;" />
+                    </Button>
+                </Grid>
+
+                <UniformGrid x:Name="PrimaryTools" Columns="1" Width="38">
+                    <ToggleButton x:Name="CursorButton" Style="{StaticResource ToolButton}"
+                                  ToolTip="İmleç: çizimler kalır, alttaki uygulama kullanılır (Ctrl+Alt+T)"
+                                  Click="CursorButton_Click">
+                        <Path Style="{StaticResource IconPath}" Data="{StaticResource CursorIcon}"
+                              Fill="{Binding Stroke, RelativeSource={RelativeSource Self}}" StrokeThickness="0.8" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="PenButton" Style="{StaticResource ToolButton}"
+                                  AutomationProperties.Name="Kalem türleri"
+                                  ToolTip="Kalem türleri (Ctrl+Alt+P)"
+                                  Click="PenButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" />
+                            <Path Data="M1,1 L4,4 L7,1" StrokeThickness="1.1" Margin="2,0,0,0"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                  VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton x:Name="EraserButton" Style="{StaticResource ToolButton}"
+                                  ToolTip="Silgi: değdiği kısmı siler"
+                                  Click="EraserButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE75C;" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="ShapesButton" Style="{StaticResource ToolButton}"
+                                  AutomationProperties.Name="İşaret araçları"
+                                  ToolTip="İşaret araçları"
+                                  Click="ShapesButton_Click">
+                        <Path x:Name="ShapesIcon" Style="{StaticResource IconPath}" Data="{StaticResource RectangleIcon}" />
+                    </ToggleButton>
+                    <Button x:Name="ClearButton" Style="{StaticResource ActionButton}" Width="34" Height="32"
+                            AutomationProperties.Name="Tümünü sil"
+                            ToolTip="Tümünü temizle (Ctrl+Alt+C)" Click="ClearButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" />
+                    </Button>
+                </UniformGrid>
+
+                <UniformGrid x:Name="ActionsPanel" Width="92" Columns="3" Visibility="Collapsed" Margin="0,3,0,0">
+                    <UniformGrid.Resources>
+                        <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+                            <Setter Property="Width" Value="26" />
+                            <Setter Property="Height" Value="27" />
+                        </Style>
+                    </UniformGrid.Resources>
+                    <ToggleButton x:Name="PerfButton"
+                                  Style="{StaticResource ToolButton}"
+                                  Width="26" Height="27"
+                                  ToolTip="Performans ölçümleri ve sistem kaynakları"
+                                  Click="PerfButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" FontSize="11" Text="&#xE9D9;" />
+                    </ToggleButton>
+                    <Button x:Name="SavePngButton"
+                            Style="{StaticResource ActionButton}" Width="26" Height="27"
+                            AutomationProperties.Name="PNG olarak kaydet"
+                            ToolTip="Çizimleri şeffaf PNG olarak kaydet"
+                            Click="SavePngButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" FontSize="11" Text="&#xE74E;" />
+                    </Button>
+                    <Button x:Name="UndoButton"
+                            ToolTip="Geri al" Click="UndoButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE7A7;" />
+                    </Button>
+                    <Button x:Name="RedoButton" AutomationProperties.Name="İleri al"
+                            ToolTip="İleri al" Click="RedoButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE7A6;" />
+                    </Button>
+                    <Button x:Name="CloseButton" Tag="#FFC42B1C"
+                            ToolTip="Uygulamayı kapat (Ctrl+Alt+Q)" Click="CloseButton_Click">
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE8BB;" />
+                    </Button>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+        <Popup x:Name="ToolFlyout"
+               Placement="Custom"
+               PlacementTarget="{Binding ElementName=FullPanel}"
+               AllowsTransparency="True"
+               Focusable="False"
+               Opened="ToolFlyout_Opened"
+               StaysOpen="True">
+            <Border Padding="8" CornerRadius="10"
+                    Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1">
+                <StackPanel Width="132">
+                    <UniformGrid x:Name="PenStylesPanel" Visibility="Collapsed" Columns="5" Margin="0,2,0,1">
+                        <ToggleButton Style="{StaticResource PenStyleButton}" Tag="Normal"
+                                      AutomationProperties.Name="Normal kalem"
+                                      ToolTip="Normal kalem · Dengeli çizgi"
+                                      Click="PenStyleButton_Click">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M4,20 L6.2,14.2 L16.8,3.6 Q18.4,2 20,3.6 L20.5,4.1 Q22,5.6 20.4,7.2 L9.8,17.8 Z"
+                                          Fill="#FF8DD8F8" Stroke="#FFF1FCFF" StrokeThickness="1.3" StrokeLineJoin="Round" />
+                                    <Path Data="M6.2,14.2 L9.8,17.8 L4,20 Z" Fill="#FF407AAE" />
+                                    <Path Data="M14.8,5.6 L18.5,9.3 M8.3,14.2 L15.2,7.3"
+                                          Stroke="#FF22577D" StrokeThickness="1.25" StrokeStartLineCap="Round" />
+                                </Canvas>
+                            </Viewbox>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource PenStyleButton}" Tag="Fountain"
+                                      AutomationProperties.Name="Mürekkepli kalem"
+                                      ToolTip="Mürekkepli kalem · Yöne göre incelen ve kalınlaşan çizgi"
+                                      Click="PenStyleButton_Click">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M8.5,2.8 H15.5 L19.3,8.4 Q16.7,15.6 12,21.2 Q7.3,15.6 4.7,8.4 Z"
+                                          Fill="#FFFFD592" Stroke="#FFFFF1CB" StrokeThickness="1.2" StrokeLineJoin="Round" />
+                                    <Path Data="M5.1,8.4 Q12,5.7 18.9,8.4 L15.5,2.8 H8.5 Z" Fill="#FFAD6D42" />
+                                    <Path Data="M12,12.4 V20.7" Stroke="#FF4C3029" StrokeThickness="1.2" />
+                                    <Ellipse Canvas.Left="10.2" Canvas.Top="10.1" Width="3.6" Height="3.6" Fill="#FF4C3029" />
+                                </Canvas>
+                            </Viewbox>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource PenStyleButton}" Tag="Pencil"
+                                      AutomationProperties.Name="Kurşun kalem"
+                                      ToolTip="Kurşun kalem · Hafif ve taneli çizgi"
+                                      Click="PenStyleButton_Click">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M3.4,21 L5.1,14.9 L16.7,3.3 Q18.2,1.8 19.7,3.3 L21,4.6 Q22.5,6.1 21,7.6 L9.4,19.2 Z"
+                                          Fill="#FFFFD34F" Stroke="#FFFFE7A1" StrokeThickness="1.25" StrokeLineJoin="Round" />
+                                    <Path Data="M5.1,14.9 L9.4,19.2 L3.4,21 Z" Fill="#FFD3A878" />
+                                    <Path Data="M15,5 L16.7,3.3 Q18.2,1.8 19.7,3.3 L21,4.6 Q22.5,6.1 21,7.6 L19.3,9.3 Z" Fill="#FFF199A9" />
+                                    <Path Data="M14.2,5.8 L18.5,10.1 M7.1,15.4 L14.1,8.4"
+                                          Stroke="#FF80602F" StrokeThickness="1.3" StrokeStartLineCap="Round" />
+                                    <Path Data="M3.4,21 L4.2,18.1 L6.2,20.2 Z" Fill="#FF33323A" />
+                                </Canvas>
+                            </Viewbox>
+                        </ToggleButton>
+                        <ToggleButton x:Name="HighlighterButton" Style="{StaticResource PenStyleButton}"
+                                      AutomationProperties.Name="Fosforlu kalem"
+                                      ToolTip="Fosforlu kalem · Seçili renkle yarı saydam çizim"
+                                      Click="HighlighterButton_Click">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M3,19.5 H17 L15.7,22.8 H1.7 Z" Fill="#CCFFE153" />
+                                    <Canvas Width="24" Height="24">
+                                        <Canvas.RenderTransform>
+                                            <RotateTransform Angle="24" CenterX="12" CenterY="11" />
+                                        </Canvas.RenderTransform>
+                                        <Path Data="M8.5,1 H15.5 Q17.5,1 17.5,3 V12 Q17.5,13.5 16,13.5 H8 Q6.5,13.5 6.5,12 V3 Q6.5,1 8.5,1 Z"
+                                              Fill="#FFFFDC47" />
+                                        <Path Data="M15.2,1 Q17.5,1 17.5,3 V12 Q17.5,13.5 16,13.5 H14.8 V3 Q14.8,1.7 15.2,1 Z"
+                                              Fill="#FFDEAB26" />
+                                        <Path Data="M9,4.5 V10.3" Stroke="#FFFFF39D" StrokeThickness="1.4"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        <Path Data="M7.8,12.6 H16.2 L14.7,16.2 H9.3 Z" Fill="#FF322D26" />
+                                        <Path Data="M9.6,16.2 H14.4 V18 L9.6,20.6 Z" Fill="#FFFFEE82" />
+                                    </Canvas>
+                                </Canvas>
+                            </Viewbox>
+                        </ToggleButton>
+                        <ToggleButton x:Name="LaserButton" Style="{StaticResource PenStyleButton}"
+                                      AutomationProperties.Name="Lazer kalem"
+                                      ToolTip="Lazer kalem · Kırmızı ışık ucu ve sönen iz"
+                                      Click="LaserButton_Click">
+                            <Viewbox Width="17" Height="17">
+                                <Canvas Width="20" Height="20">
+                                    <Path Data="M2.5,17.5 L10.8,9.2 M7.5,17.5 L10.9,14.1 M13.8,2.1 V0.9 M18.5,6.3 H19.5"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                          StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    <Ellipse Canvas.Left="10.5" Canvas.Top="3.1" Width="6.6" Height="6.6"
+                                             Stroke="#FFFF6977" StrokeThickness="1.7" Fill="#FFFFEBED" />
+                                </Canvas>
+                            </Viewbox>
+                        </ToggleButton>
+                    </UniformGrid>
+                    <UniformGrid x:Name="ShapePanel" Columns="3" Visibility="Collapsed">
+                        <ToggleButton x:Name="RectangleButton" Style="{StaticResource ShapeButton}"
+                                      ToolTip="Dikdörtgen" Click="RectangleButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource RectangleIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                        <ToggleButton x:Name="EllipseButton" Style="{StaticResource ShapeButton}"
+                                      ToolTip="Daire / elips" Click="EllipseButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource EllipseIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                        <ToggleButton x:Name="LineButton" Style="{StaticResource ShapeButton}"
+                                      ToolTip="Düz çizgi" Click="LineButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource LineIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                        <ToggleButton x:Name="ArrowButton" Style="{StaticResource ShapeButton}"
+                                      ToolTip="Ok" Click="ArrowButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource ArrowIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                        <ToggleButton x:Name="TriangleButton" Style="{StaticResource ShapeButton}"
+                                      AutomationProperties.Name="Üçgen" ToolTip="Üçgen" Click="TriangleButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource TriangleIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                        <ToggleButton x:Name="DoubleArrowButton" Style="{StaticResource ShapeButton}"
+                                      AutomationProperties.Name="Çift yönlü ok" ToolTip="Çift yönlü ok" Click="DoubleArrowButton_Click">
+                            <Path Style="{StaticResource IconPath}" Data="{StaticResource DoubleArrowIcon}" Width="14" Height="14" />
+                        </ToggleButton>
+                    </UniformGrid>
+                    <StackPanel x:Name="DrawingOptionsPanel" Visibility="Collapsed">
+                        <Border Style="{StaticResource Divider}" />
+
+                        <UniformGrid x:Name="ColorPanel" Columns="5" Margin="0,1,0,1">
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFE53935" ToolTip="Kırmızı" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FF1E88E5" ToolTip="Mavi" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FF43A047" ToolTip="Yeşil" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFFDD835" ToolTip="Sarı" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FF000000" ToolTip="Siyah" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFFB8C00" ToolTip="Turuncu" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFAB47BC" ToolTip="Mor" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFEC407A" ToolTip="Pembe" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FF26C6DA" ToolTip="Turkuaz" Click="ColorButton_Click" />
+                            <ToggleButton Style="{StaticResource ColorButton}" Background="#FFFFFFFF" ToolTip="Beyaz" Click="ColorButton_Click" />
+                        </UniformGrid>
+
+                        <Grid Margin="2,3,2,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:Name="ThicknessSlider"
+                                    Style="{StaticResource ThicknessSlider}"
+                                    Minimum="1" Maximum="24"
+                                    SmallChange="1" LargeChange="2"
+                                    IsSnapToTickEnabled="True" TickFrequency="1"
+                                    ToolTip="Kalem kalınlığı. Fosforlu kalem bu değerin üç katıyla çizer (en az 10 px)."
+                                    ValueChanged="ThicknessSlider_ValueChanged" />
+                            <TextBlock x:Name="ThicknessText" Grid.Column="1" Text="4 px"
+                                       Foreground="#FFEDEDED" FontSize="11"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <ToggleButton x:Name="MoreColorsButton" Style="{StaticResource ToolButton}"
+                                      Width="Auto" Height="24" Margin="2,5,2,0"
+                                      AutomationProperties.Name="Daha fazla renk"
+                                      Click="MoreColorsButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="13" Height="13" Stroke="#80FFFFFF" StrokeThickness="1">
+                                    <Ellipse.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#FFFF5070" Offset="0" />
+                                            <GradientStop Color="#FFFFCA42" Offset="0.3" />
+                                            <GradientStop Color="#FF48E1AB" Offset="0.58" />
+                                            <GradientStop Color="#FF28A6FF" Offset="0.78" />
+                                            <GradientStop Color="#FFC479FF" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock Text="Daha fazla renk" Margin="5,0,0,0" VerticalAlignment="Center" FontSize="11" />
+                            </StackPanel>
+                        </ToggleButton>
+                        <StackPanel x:Name="ColorPickerPanel" Visibility="Collapsed" Margin="2,5,2,0">
+                            <Grid x:Name="ShadePalette" Height="74" Cursor="Cross"
+                                  ToolTip="Açık veya koyu bir ton seç" MouseLeftButtonDown="ShadePalette_MouseLeftButtonDown">
+                                <Border x:Name="HueBackground" />
+                                <Border IsHitTestVisible="False">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="White" Offset="0" />
+                                            <GradientStop Color="#00FFFFFF" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Border IsHitTestVisible="False">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#00000000" Offset="0" />
+                                            <GradientStop Color="Black" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                            </Grid>
+                            <Border x:Name="HuePalette" Height="16" Margin="0,4,0,5" CornerRadius="2" Cursor="Hand"
+                                    ToolTip="Bir renk seç" MouseLeftButtonDown="HuePalette_MouseLeftButtonDown">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#FFFF0000" Offset="0" />
+                                        <GradientStop Color="#FFFFFF00" Offset="0.1666666667" />
+                                        <GradientStop Color="#FF00FF00" Offset="0.3333333333" />
+                                        <GradientStop Color="#FF00FFFF" Offset="0.5" />
+                                        <GradientStop Color="#FF0000FF" Offset="0.6666666667" />
+                                        <GradientStop Color="#FFFF00FF" Offset="0.8333333333" />
+                                        <GradientStop Color="#FFFF0000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <DockPanel Margin="0,0,0,2">
+                                <Border x:Name="SelectedColorPreview" Width="19" Height="14" CornerRadius="3"
+                                        BorderBrush="#80FFFFFF" BorderThickness="1" />
+                                <TextBlock x:Name="SelectedColorText" Foreground="#FFEDEDED" FontSize="11"
+                                           FontFamily="Consolas" HorizontalAlignment="Right" />
+                            </DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="EraserOptionsPanel" Visibility="Collapsed">
+                        <TextBlock Text="Silgi boyutu" Foreground="#FFEDEDED" FontSize="11" Margin="2,0,2,3" />
+                        <Grid Margin="2,0,2,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="38" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:Name="EraserSizeSlider" Style="{StaticResource ThicknessSlider}"
+                                    Minimum="16" Maximum="120" Value="24"
+                                    SmallChange="2" LargeChange="10" TickFrequency="2"
+                                    IsSnapToTickEnabled="True" AutomationProperties.Name="Silgi çapı"
+                                    ToolTip="Silgi çapı (16–120 px)"
+                                    ValueChanged="EraserSizeSlider_ValueChanged" />
+                            <TextBlock x:Name="EraserSizeText" Grid.Column="1" Foreground="#FFEDEDED"
+                                       FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>
